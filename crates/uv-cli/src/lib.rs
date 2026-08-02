@@ -3148,6 +3148,13 @@ pub struct VenvArgs {
     #[arg(long, overrides_with("relocatable"), hide = true)]
     pub no_relocatable: bool,
 
+    /// Don't write activation scripts to the virtual environment.
+    ///
+    /// When enabled, the virtual environment will be created without `activate`, `activate.csh`,
+    /// `activate.fish`, `activate.nu`, `activate.ps1`, and other activation scripts.
+    #[arg(long, env = EnvVars::UV_NO_ACTIVATION_SCRIPTS, value_parser = clap::builder::BoolishValueParser::new())]
+    pub no_activation_scripts: bool,
+
     #[command(flatten)]
     pub index_args: IndexArgs,
 
@@ -3646,6 +3653,13 @@ pub struct RunArgs {
     /// `--python-platform` option is intended for advanced use cases.
     #[arg(long)]
     pub python_platform: Option<TargetTriple>,
+
+    /// Don't write activation scripts to the virtual environment.
+    ///
+    /// When enabled, the virtual environment will be created without `activate`, `activate.csh`,
+    /// `activate.fish`, `activate.nu`, `activate.ps1`, and other activation scripts.
+    #[arg(long, env = EnvVars::UV_NO_ACTIVATION_SCRIPTS, value_parser = clap::builder::BoolishValueParser::new())]
+    pub no_activation_scripts: bool,
 }
 
 #[derive(Args)]
@@ -3927,6 +3941,13 @@ pub struct SyncArgs {
 
     #[arg(long, overrides_with("check"), hide = true)]
     pub no_check: bool,
+
+    /// Don't write activation scripts to the virtual environment.
+    ///
+    /// When enabled, the virtual environment will be created without `activate`, `activate.csh`,
+    /// `activate.fish`, `activate.nu`, `activate.ps1`, and other activation scripts.
+    #[arg(long, env = EnvVars::UV_NO_ACTIVATION_SCRIPTS, value_parser = clap::builder::BoolishValueParser::new())]
+    pub no_activation_scripts: bool,
 }
 
 #[derive(Args)]

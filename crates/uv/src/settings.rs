@@ -681,6 +681,7 @@ pub(crate) struct RunSettings {
     pub(crate) env_file: EnvFile,
     pub(crate) max_recursion_depth: u32,
     pub(crate) malware_settings: MalwareCheckSettings,
+    pub(crate) no_activation_scripts: bool,
 }
 
 impl RunSettings {
@@ -742,6 +743,7 @@ impl RunSettings {
             env_file,
             no_env_file,
             max_recursion_depth,
+            no_activation_scripts,
         } = args;
 
         let filesystem_install_mirrors = filesystem
@@ -847,6 +849,7 @@ impl RunSettings {
                 .combine(filesystem_install_mirrors),
             max_recursion_depth: max_recursion_depth.unwrap_or(Self::DEFAULT_MAX_RECURSION_DEPTH),
             malware_settings,
+            no_activation_scripts,
         })
     }
 }
@@ -1770,6 +1773,7 @@ pub(crate) struct SyncSettings {
     pub(super) refresh: Refresh,
     pub(super) settings: ResolverInstallerSettings,
     pub(super) output_format: SyncFormat,
+    pub(super) no_activation_scripts: bool,
     pub(super) malware_settings: MalwareCheckSettings,
 }
 
@@ -1824,6 +1828,7 @@ impl SyncSettings {
             python_platform,
             check,
             no_check,
+            no_activation_scripts,
             output_format,
         } = args;
         let filesystem_install_mirrors = filesystem
@@ -1962,6 +1967,7 @@ impl SyncSettings {
             install_mirrors: environment
                 .install_mirrors
                 .combine(filesystem_install_mirrors),
+            no_activation_scripts,
             malware_settings,
         })
     }
@@ -4160,6 +4166,7 @@ pub(crate) struct VenvSettings {
     pub(crate) system_site_packages: bool,
     pub(crate) relocatable: bool,
     pub(crate) no_relocatable: bool,
+    pub(crate) no_activation_scripts: bool,
     pub(crate) no_project: bool,
     pub(crate) refresh: Refresh,
     pub(crate) settings: PipSettings,
@@ -4186,6 +4193,7 @@ impl VenvSettings {
             system_site_packages,
             relocatable,
             no_relocatable,
+            no_activation_scripts,
             index_args,
             registry_client:
                 RegistryClientArgs {
@@ -4234,6 +4242,7 @@ impl VenvSettings {
             no_project,
             relocatable: relocatable.into(),
             no_relocatable: no_relocatable.into(),
+            no_activation_scripts,
             refresh: Refresh::try_from(refresh)?,
             settings: PipSettings::combine(
                 PipOptions {

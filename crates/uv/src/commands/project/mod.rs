@@ -1804,6 +1804,7 @@ impl ProjectEnvironment {
         active: Option<bool>,
         cache: &Cache,
         dry_run: DryRun,
+        no_activation_scripts: bool,
         link_error_reporting: LinkErrorReporting,
         printer: Printer,
     ) -> Result<Self, ProjectError> {
@@ -1934,6 +1935,7 @@ impl ProjectEnvironment {
                             uv_virtualenv::RemovalReason::ManagedEnvironment,
                         ),
                         uv_preview::is_enabled(PreviewFeature::RelocatableEnvsDefault),
+                        no_activation_scripts,
                         uv_virtualenv::Seed::Disabled,
                         upgradeable,
                     )?;
@@ -1995,6 +1997,7 @@ impl ProjectEnvironment {
                         uv_virtualenv::RemovalReason::ManagedEnvironment,
                     ),
                     uv_preview::is_enabled(PreviewFeature::RelocatableEnvsDefault),
+                    no_activation_scripts,
                     uv_virtualenv::Seed::Disabled,
                     upgradeable,
                 )?;
@@ -2090,6 +2093,7 @@ impl ScriptEnvironment {
         active: Option<bool>,
         cache: &Cache,
         dry_run: DryRun,
+        no_activation_scripts: bool,
         printer: Printer,
     ) -> Result<Self, ProjectError> {
         // Lock the script environment to avoid synchronization issues.
@@ -2149,6 +2153,7 @@ impl ScriptEnvironment {
                             uv_virtualenv::RemovalReason::ManagedEnvironment,
                         ),
                         false,
+                        no_activation_scripts,
                         uv_virtualenv::Seed::Disabled,
                         upgradeable,
                     )?;
@@ -2186,6 +2191,7 @@ impl ScriptEnvironment {
                         uv_virtualenv::RemovalReason::ManagedEnvironment,
                     ),
                     false,
+                    no_activation_scripts,
                     uv_virtualenv::Seed::Disabled,
                     upgradeable,
                 )?;

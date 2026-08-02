@@ -572,6 +572,11 @@ impl EnvVars {
     #[attr_added_in("0.10.8")]
     pub const UV_VENV_RELOCATABLE: &'static str = "UV_VENV_RELOCATABLE";
 
+    /// Equivalent to the `--no-activation-scripts` command-line argument. If set, the virtual
+    /// environment will be created without activation scripts.
+    #[attr_added_in("0.12.2")]
+    pub const UV_NO_ACTIVATION_SCRIPTS: &'static str = "UV_NO_ACTIVATION_SCRIPTS";
+
     /// Install seed packages (one or more of: `pip`, `setuptools`, and `wheel`) into the virtual environment
     /// created by `uv venv`.
     ///

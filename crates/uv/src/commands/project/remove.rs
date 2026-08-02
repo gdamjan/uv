@@ -265,6 +265,7 @@ pub(crate) async fn remove(
                     active,
                     cache,
                     DryRun::Disabled,
+                    false,
                     LinkErrorReporting::User,
                     printer,
                 )

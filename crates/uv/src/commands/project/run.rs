@@ -121,6 +121,7 @@ pub(crate) async fn run(
     preview: Preview,
     max_recursion_depth: u32,
     malware_settings: MalwareCheckSettings,
+    no_activation_scripts: bool,
 ) -> anyhow::Result<ExitStatus> {
     // Check if max recursion depth was exceeded. This most commonly happens
     // for scripts with a shebang line like `#!/usr/bin/env -S uv run`, so try
@@ -218,6 +219,7 @@ pub(crate) async fn run(
                 active.map_or(Some(false), Some),
                 &cache,
                 DryRun::Disabled,
+                no_activation_scripts,
                 printer,
             )
             .await?
@@ -391,6 +393,7 @@ pub(crate) async fn run(
                     active.map_or(Some(false), Some),
                     &cache,
                     DryRun::Disabled,
+                    no_activation_scripts,
                     printer,
                 )
                 .await?
@@ -488,6 +491,7 @@ pub(crate) async fn run(
                     uv_virtualenv::OnExisting::Remove(
                         uv_virtualenv::RemovalReason::TemporaryEnvironment,
                     ),
+                    false,
                     false,
                     uv_virtualenv::Seed::Disabled,
                     false,
@@ -697,6 +701,7 @@ pub(crate) async fn run(
                         uv_virtualenv::RemovalReason::TemporaryEnvironment,
                     ),
                     false,
+                    false,
                     uv_virtualenv::Seed::Disabled,
                     false,
                 )?
@@ -716,6 +721,7 @@ pub(crate) async fn run(
                     active,
                     &cache,
                     DryRun::Disabled,
+                    no_activation_scripts,
                     LinkErrorReporting::Log,
                     printer,
                 )
@@ -930,6 +936,7 @@ pub(crate) async fn run(
                         uv_virtualenv::RemovalReason::TemporaryEnvironment,
                     ),
                     false,
+                    false,
                     uv_virtualenv::Seed::Disabled,
                     false,
                 )?;
@@ -1055,6 +1062,7 @@ pub(crate) async fn run(
                 uv_virtualenv::OnExisting::Remove(
                     uv_virtualenv::RemovalReason::TemporaryEnvironment,
                 ),
+                false,
                 false,
                 uv_virtualenv::Seed::Disabled,
                 false,
