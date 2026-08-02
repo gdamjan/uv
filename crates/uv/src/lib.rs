@@ -1430,6 +1430,7 @@ pub async fn run(cli: Cli, global_initialization: GlobalInitialization) -> Resul
                         .preview
                         .is_enabled(PreviewFeature::RelocatableEnvsDefault)
                         && !args.no_relocatable),
+                args.no_activation_scripts,
                 globals.preview,
             ))
             .await
@@ -2342,6 +2343,7 @@ async fn run_project(
                 globals.preview,
                 args.max_recursion_depth,
                 args.malware_settings,
+                args.no_activation_scripts,
             ))
             .await
         }
@@ -2398,6 +2400,7 @@ async fn run_project(
                 printer,
                 globals.preview,
                 args.output_format,
+                args.no_activation_scripts,
                 args.malware_settings,
             ))
             .await

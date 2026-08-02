@@ -93,6 +93,7 @@ pub(crate) async fn sync(
     printer: Printer,
     preview: Preview,
     output_format: SyncFormat,
+    no_activation_scripts: bool,
     malware_settings: MalwareCheckSettings,
 ) -> Result<ExitStatus> {
     if preview.is_enabled(PreviewFeature::JsonOutput) && matches!(output_format, SyncFormat::Json) {
@@ -176,6 +177,7 @@ pub(crate) async fn sync(
                 active,
                 cache,
                 dry_run,
+                no_activation_scripts,
                 LinkErrorReporting::User,
                 printer,
             )
@@ -194,6 +196,7 @@ pub(crate) async fn sync(
                 active,
                 cache,
                 dry_run,
+                no_activation_scripts,
                 printer,
             )
             .await?,

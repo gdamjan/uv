@@ -348,6 +348,7 @@ pub(crate) async fn check(
             false,
             uv_virtualenv::OnExisting::Remove(uv_virtualenv::RemovalReason::TemporaryEnvironment),
             false,
+            false,
             uv_virtualenv::Seed::Disabled,
             false,
         )?)
@@ -374,6 +375,7 @@ pub(crate) async fn check(
                 Some(false),
                 cache,
                 DryRun::Disabled,
+                false,
                 printer,
             )
             .await?
@@ -510,6 +512,7 @@ pub(crate) async fn check(
                 None,
                 cache,
                 DryRun::Disabled,
+                false,
                 LinkErrorReporting::User,
                 printer,
             )

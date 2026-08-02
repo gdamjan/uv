@@ -84,6 +84,7 @@ pub fn create_venv(
     system_site_packages: bool,
     on_existing: OnExisting,
     relocatable: bool,
+    no_activation_scripts: bool,
     seed: Seed,
     upgradeable: bool,
 ) -> Result<PythonEnvironment, Error> {
@@ -95,6 +96,7 @@ pub fn create_venv(
         system_site_packages,
         on_existing,
         relocatable,
+        no_activation_scripts,
         seed,
         upgradeable,
     )?;

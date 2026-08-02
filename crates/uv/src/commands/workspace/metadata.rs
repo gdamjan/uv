@@ -184,6 +184,7 @@ pub(crate) async fn metadata(
                         Some(active),
                         cache,
                         DryRun::Disabled,
+                        false,
                         LinkErrorReporting::User,
                         printer,
                     )
@@ -201,6 +202,7 @@ pub(crate) async fn metadata(
                         Some(active),
                         cache,
                         DryRun::Disabled,
+                        false,
                         printer,
                     )
                     .await?

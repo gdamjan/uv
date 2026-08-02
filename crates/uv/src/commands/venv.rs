@@ -91,6 +91,7 @@ pub(crate) async fn venv(
     workspace_cache: &WorkspaceCache,
     printer: Printer,
     relocatable: bool,
+    no_activation_scripts: bool,
     preview: Preview,
 ) -> Result<ExitStatus> {
     let project = if no_project {
@@ -278,6 +279,7 @@ pub(crate) async fn venv(
         system_site_packages,
         on_existing,
         relocatable,
+        no_activation_scripts,
         seed,
         upgradeable,
     )
@@ -397,29 +399,31 @@ pub(crate) async fn venv(
         venv.scripts().to_path_buf()
     };
 
-    // Determine the appropriate activation command.
-    let activation = match Shell::from_env() {
-        None => None,
-        Some(Shell::Bash | Shell::Zsh | Shell::Ksh) => {
-            Some(format!("source {}", shlex_posix(scripts.join("activate"))))
+    if !no_activation_scripts {
+        // Determine the appropriate activation command.
+        let activation = match Shell::from_env() {
+            None => None,
+            Some(Shell::Bash | Shell::Zsh | Shell::Ksh) => {
+                Some(format!("source {}", shlex_posix(scripts.join("activate"))))
+            }
+            Some(Shell::Fish) => Some(format!(
+                "source {}",
+                shlex_posix(scripts.join("activate.fish"))
+            )),
+            Some(Shell::Nushell) => Some(format!(
+                "overlay use {}",
+                shlex_posix(scripts.join("activate.nu"))
+            )),
+            Some(Shell::Csh) => Some(format!(
+                "source {}",
+                shlex_posix(scripts.join("activate.csh"))
+            )),
+            Some(Shell::Powershell) => Some(shlex_windows(scripts.join("activate"), Shell::Powershell)),
+            Some(Shell::Cmd) => Some(shlex_windows(scripts.join("activate"), Shell::Cmd)),
+        };
+        if let Some(act) = activation {
+            writeln!(printer.stderr(), "Activate with: {}", act.green())?;
         }
-        Some(Shell::Fish) => Some(format!(
-            "source {}",
-            shlex_posix(scripts.join("activate.fish"))
-        )),
-        Some(Shell::Nushell) => Some(format!(
-            "overlay use {}",
-            shlex_posix(scripts.join("activate.nu"))
-        )),
-        Some(Shell::Csh) => Some(format!(
-            "source {}",
-            shlex_posix(scripts.join("activate.csh"))
-        )),
-        Some(Shell::Powershell) => Some(shlex_windows(scripts.join("activate"), Shell::Powershell)),
-        Some(Shell::Cmd) => Some(shlex_windows(scripts.join("activate"), Shell::Cmd)),
-    };
-    if let Some(act) = activation {
-        writeln!(printer.stderr(), "Activate with: {}", act.green())?;
     }
 
     Ok(ExitStatus::Success)

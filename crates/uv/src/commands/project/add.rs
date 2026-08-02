@@ -322,6 +322,7 @@ pub(crate) async fn add(
                 active,
                 cache,
                 DryRun::Disabled,
+                false,
                 LinkErrorReporting::User,
                 printer,
             )

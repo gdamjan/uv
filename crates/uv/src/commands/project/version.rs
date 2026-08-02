@@ -610,6 +610,7 @@ async fn lock_and_sync(
             active,
             cache,
             DryRun::Disabled,
+            false,
             LinkErrorReporting::User,
             printer,
         )
